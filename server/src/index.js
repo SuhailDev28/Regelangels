@@ -13,6 +13,8 @@ app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: "2mb" }));
 
 app.get("/api/health", (_, res) => res.json({ ok: true }));
+app.get("/", (req, res) => res.send("API running ✅"));
+
 
 app.use("/api/auth", authRoutes);
 app.use("/api/admin", adminRoutes);
